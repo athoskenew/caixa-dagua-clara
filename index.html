@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-kit="caixa-dagua">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculadora de Caixa d'Água: Litros por Moradores e Volume | Caixa d'Água Clara</title>
+  <meta name="description" content="Descubra o tamanho ideal da caixa d'água pelo número de moradores (NBR 5626), o peso cheia na laje e quantos litros cabem em tanques cilíndricos ou cisternas.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://ferramentasonline.site/caixa-dagua/">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2B2D30">
+  <meta name="generator" content="Kit Claro 2.0.0">
+  <link rel="icon" href="/caixa-dagua/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
+  <link rel="stylesheet" href="/kit.css?v=2.0.0">
+  <link rel="stylesheet" href="/caixa-dagua/app.css?v=2.0.0">
+  <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
+  <script src="/kit.js?v=2.0.0" defer></script>
+  <script src="/caixa-dagua/visual.js?v=2.0.0" defer></script>
+  <script src="/caixa-dagua/app.js?v=2.0.0" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Caixa d'Água Clara",
+    "url": "https://ferramentasonline.site/caixa-dagua/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "pt-BR",
+    "description": "Calculadora gratuita para dimensionar o tamanho ideal da caixa d'água por moradores (NBR 5626), peso cheia na laje e volume em litros de cisternas.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top no-print"><div class="wrap">
+  <a class="brand" href="/caixa-dagua/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 7h14l-1.5 11a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8L5 7Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 5h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.5 13c2-1.2 3.5 1.2 5.5 0s3.5 1.2 5.5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Caixa d'Água Clara</span></a>
+  <nav aria-label="Navegação">
+    <a href="#guias">Guias</a>
+    <a href="/">Ferramentas</a>
+    <ct-theme-toggle></ct-theme-toggle>
+  </nav>
+</div></header>
+
+<main id="conteudo" class="wrap">
+  <div class="intro">
+    <h1>Calculadora de Caixa d'Água</h1>
+    <p>Dimensione a capacidade ideal em litros por moradores (NBR 5626), confira o peso cheia na laje ou calcule o volume de uma cisterna.</p>
+  </div>
+
+  <section class="bench" id="calculadora" aria-label="Calculadora de caixa d'água">
+    <div class="bench-mode">
+      <ct-segmented id="modo" raised value="casa" label="Modo de cálculo">
+        <option value="casa">Tamanho ideal (moradores)</option>
+        <option value="tanque">Volume do reservatório</option>
+      </ct-segmented>
+    </div>
+
+    <div class="bench-grid">
+      <div class="form">
+        <div id="panel-casa">
+          <div class="row2">
+            <ct-field id="c-moradores" label="Número de moradores" type="text" inputmode="numeric" placeholder="Ex.: 4"></ct-field>
+            <ct-select id="c-dias" label="Dias de reserva" value="2">
+              <option value="1">1 dia (mínimo NBR)</option>
+              <option value="2" selected>2 dias (recomendado)</option>
+              <option value="3">3 dias (racionamento)</option>
+            </ct-select>
+          </div>
+          <ct-select id="c-imovel" label="Perfil de consumo do imóvel" value="casa">
+            <option value="casa" selected>Casa padrão (150 L/pessoa/dia)</option>
+            <option value="ap">Apartamento (200 L/pessoa/dia)</option>
+            <option value="pop">Residência econômica (120 L/pessoa/dia)</option>
+            <option value="com">Escritório / comércio (50 L/pessoa/dia)</option>
+          </ct-select>
+        </div>
+
+        <div id="panel-tanque" hidden>
+          <ct-select id="t-forma" label="Formato do reservatório" value="cil">
+            <option value="cil" selected>Cilíndrico / redondo</option>
+            <option value="ret">Retangular / cisterna</option>
+          </ct-select>
+          <div class="row2">
+            <ct-field id="t-a" label="Diâmetro ou comprimento (m)" type="text" inputmode="decimal" placeholder="Ex.: 1,50"></ct-field>
+            <ct-field id="t-h" label="Altura útil da água (m)" type="text" inputmode="decimal" placeholder="Ex.: 1,10"></ct-field>
+          </div>
+          <div id="row-larg" hidden>
+            <ct-field id="t-b" label="Largura interna (m)" type="text" inputmode="decimal" placeholder="Ex.: 1,20"></ct-field>
+          </div>
+        </div>
+
+        <div class="actions">
+          <ct-button id="btn-ex" variant="soft">Carregar exemplo</ct-button>
+          <ct-button id="btn-limpar" variant="ghost">Limpar</ct-button>
+        </div>
+      </div>
+
+      <div class="out" aria-live="polite" data-peek>
+        <div class="k-val" id="res-main">—</div>
+        <p class="k-note" id="res-sub">Informe o número de moradores ou ocupantes para dimensionar a caixa d'água.</p>
+        <div class="res-grid" id="res-grid"></div>
+        <div class="out-actions">
+          <ct-button id="btn-copy" variant="soft">Copiar resumo</ct-button>
+        </div>
+        <div class="fig" id="fig"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="guias">
+    <h2>Guias práticos sobre caixa d'água</h2>
+    <div class="cards">
+      <a class="card" href="/caixa-dagua/qual-tamanho-de-caixa-dagua-comprar-por-numero-de-pessoas/">
+        <h3>Qual tamanho de caixa d'água comprar por pessoas</h3>
+        <p>Tabela pronta para 2, 3, 4, 5 e 6 moradores considerando reserva de 1 ou 2 dias.</p>
+      </a>
+      <a class="card" href="/caixa-dagua/quanto-pesa-uma-caixa-dagua-cheia-na-laje/">
+        <h3>Quanto pesa uma caixa d'água cheia na laje</h3>
+        <p>Peso em kg de caixas de 500 L, 1.000 L, 1.500 L e 2.000 L e cuidados com base plana.</p>
+      </a>
+      <a class="card" href="/caixa-dagua/como-calcular-quantos-litros-cabem-em-uma-cisterna-ou-caixa/">
+        <h3>Como calcular quantos litros cabem em uma cisterna</h3>
+        <p>Fórmulas práticas para reservatórios retangulares e cilíndricos a partir das medidas em metros.</p>
+      </a>
+      <a class="card" href="/caixa-dagua/quantos-dias-de-reserva-de-agua-ter-em-casa-nbr-5626/">
+        <h3>Quantos dias de reserva de água ter em casa (NBR 5626)</h3>
+        <p>Entenda a recomendação normativa e quando vale combinar caixa superior + cisterna.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Outras ferramentas de reformas e casa</h2>
+    <div class="cards">
+      <a class="card" href="https://ferramentasonline.site/piscina/"><h3>Piscina Clara</h3><p>Calcule volume em litros, dosagem de cloro e tempo de enchimento.</p></a>
+      <a class="card" href="https://ferramentasonline.site/tijolo/"><h3>Tijolo Claro</h3><p>Estime tijolos, blocos de concreto e argamassa por m².</p></a>
+      <a class="card" href="https://ferramentasonline.site/concreto/"><h3>Concreto Claro</h3><p>Calcule m³ de concreto, cimento, areia e brita por traço.</p></a>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom no-print">
+  <div class="wrap"><div class="fine"><span>Caixa d'Água Clara — Pré-dimensionamento informativo baseado em parâmetros da ABNT NBR 5626. Confirme a capacidade estrutural da laje com profissional habilitado. Cálculo 100% local.</span></div></div>
+</footer>
+</body>
+</html>
